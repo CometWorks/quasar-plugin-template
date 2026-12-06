@@ -75,10 +75,18 @@ under hosted prefixes. [Native UI](docs/NativeUi.md) · [Companion channel](docs
 ## Optional Discord commands and interactions
 
 When targeting a Quasar worker that includes `IQuasarDiscordCommand`, add your
-Discord handlers to `src/TemplatePlugin.Quasar`, the worker adapter. Add a
-`Discord.Net.Core` package reference there that matches the target worker
-(`3.16.0` for the initial Discord interaction SDK). Register each implementation
-as a singleton in `PluginAdapter.ConfigureServices`.
+Discord handlers to `src/TemplatePlugin.Quasar`, the worker adapter. Reference
+the worker's `SimpleDiscordDotNet.dll`, which ships beside
+`Quasar.Plugin.Abstractions.dll`:
+
+```xml
+<Reference Include="SimpleDiscordDotNet">
+  <HintPath>$([System.IO.Path]::GetDirectoryName('$(QuasarPluginAbstractionsAssembly)'))/SimpleDiscordDotNet.dll</HintPath>
+  <Private>false</Private>
+</Reference>
+```
+
+Register each implementation as a singleton in `PluginAdapter.ConfigureServices`.
 
 ```csharp
 services.AddSingleton<IQuasarDiscordCommand, FleetStatusCommand>();
@@ -86,13 +94,17 @@ services.AddSingleton<IQuasarDiscordInteractionHandler, FleetInteractionHandler>
 ```
 
 Both interfaces are in `Quasar.Plugin.Abstractions.Discord`. A command builds
-a Discord.Net slash, user or message command definition. An interaction
+a SimpleDiscordDotNet `ApplicationCommandDefinition` for a slash, user or
+message command. An interaction
 handler receives button clicks, select menu choices and modal submissions
 whose custom IDs start with its prefix. Use your plugin ID as the prefix, for
 example `acme-fleet-tools:refresh`.
 
-Quasar registers your commands with its bot in the configured guild when the
-bot connects. Your handlers validate the caller's permissions and acknowledge
+Slash command names are lowercase. Quasar registers your commands with its bot
+in the configured guild when the bot connects. They work the same whether the
+panel runs its own bot or the CometWorks bot; with the CometWorks bot, a command
+named like one of that bot's own commands is left out, and direct messages are
+not available. Your handlers validate the caller's permissions and acknowledge
 each interaction. Build against the SDK of your target worker and set
 `QuasarVersion` in `quasar-hub.xml` to require a release that provides these
 contracts. [Discord SDK guide and working example](https://github.com/CometWorks/quasar/blob/main/Docs/QuasarPluginSystem.md#discord-commands-and-interactions)
