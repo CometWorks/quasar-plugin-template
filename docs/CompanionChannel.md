@@ -15,7 +15,7 @@ ID. The page's `version.read` sample reads the **UI package** version from
 the worker manifest and works with zero game servers connected.
 
 The package manifest declares the companion ID, project path and entry DLL.
-QuasarHub builds it separately and installs it for managed servers. During
+Quasar Hub builds it separately and installs it for managed servers. During
 local development, the equivalent build is:
 
 ```sh

@@ -33,7 +33,7 @@ dotnet run --project samples/PreviewHost
 
 The adapter can also build against a sibling `Quasar` checkout or an explicit
 `-p:QuasarPluginAbstractionsProject=/path/to/Quasar.Plugin.Abstractions.csproj`.
-QuasarHub supplies the running worker's abstractions DLL when it builds a package.
+Quasar Hub supplies the running worker's abstractions DLL when it builds a package.
 
 The standalone WASM preview shows a grid and a character with different action
 availability, a theme toggle, and the same routable page as the dashboard.
@@ -137,7 +137,7 @@ module entry point accessible to the Quasar fixture. The standalone check can
 also use a project-local installation of `playwright`. `CHROME_PATH`
 can select a locally installed Chromium executable.
 
-## Publish to QuasarHub
+## Publish to Quasar Hub
 
 Set the repository owner, author, description and commit in the hub XML.
 Keep the package and hub version requirements aligned. Build the optional
